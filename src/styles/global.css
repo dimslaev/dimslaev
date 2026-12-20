@@ -7,7 +7,7 @@
 /* near-black terminal / catppuccin mocha accents */
 :root{ color-scheme:dark;
   --bg:#0a0a0b;--line:#23232a;
-  --text:#e6e6e9;--dim:#a2a2ac;--faint:#6b6b76;--fainter:#43434d;
+  --text:#e6e6e9;--dim:#a2a2ac;--faint:#80808b;--fainter:#43434d;
   --lav:#b7aaf7;--green:#83d99a;--blue:#7aa2f7;--amber:#e6c07b;--mauve:#cba6f7;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
@@ -30,14 +30,8 @@ a:focus-visible{outline:1px solid var(--lav);outline-offset:2px;}
 .prompt{display:flex;align-items:center;gap:9px;flex:0 0 auto;
   font-size:12.5px;padding:14px 26px;border-bottom:1px solid var(--line);
   white-space:nowrap;overflow:hidden;color:var(--faint);}
-.prompt .ppath{color:var(--lav);}
-.prompt .pbranch{color:var(--faint);display:inline-flex;align-items:center;gap:5px;}
-.prompt .pbranch svg{width:11px;height:11px;fill:currentColor;}
 .prompt .parr{color:var(--fainter);}
 .prompt .pcmd{color:var(--dim);overflow:hidden;text-overflow:ellipsis;}
-.prompt .pclose{margin-left:auto;color:var(--fainter);display:inline-flex;flex:0 0 auto;padding-left:12px;}
-.prompt .pclose svg{width:13px;height:13px;fill:currentColor;}
-.prompt .pclose:hover{color:var(--text);}
 
 /* ---- ascii wordmark ---- */
 .logo{font-family:var(--mono);font-weight:600;font-size:clamp(5px,1.7vw,11px);line-height:1.05;
@@ -45,7 +39,8 @@ a:focus-visible{outline:1px solid var(--lav);outline-offset:2px;}
   background:linear-gradient(90deg,var(--text) 0%,var(--dim) 42%,var(--faint) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;}
 
-/* ---- id card ---- */
+/* ---- id card (hidden beside an open note so the article is the only focus) ---- */
+.workspace[data-open="true"] :is(.logo,.idcard){display:none;}
 .idcard{margin:0 0 38px;font-size:13px;line-height:1.7;}
 .idcard>div{display:flex;gap:18px;padding:3px 0;}
 .idcard dt{flex:0 0 46px;color:var(--faint);}
@@ -54,16 +49,14 @@ a:focus-visible{outline:1px solid var(--lav);outline-offset:2px;}
 
 /* ---- writing log ---- */
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
-.log-h{color:var(--faint);font-size:12px;font-weight:400;margin:0 0 8px;}
 .log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
 .log li{border-bottom:1px solid var(--line);}
 .row{display:flex;align-items:baseline;gap:14px;padding:9px 0;font-size:13px;}
 .row time{flex:0 0 84px;color:var(--faint);}
-.row .code{flex:0 0 auto;color:var(--green);}
-.row .path{flex:1 1 auto;min-width:0;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.row .rt{flex:0 0 auto;color:var(--fainter);}
-.row:hover .path{color:var(--text);}
-.row.active .path{color:var(--lav);}
+.row .title{flex:1 1 auto;min-width:0;color:var(--dim);}
+.row .rt{flex:0 0 auto;color:var(--faint);}
+.row:hover .title{color:var(--text);}
+.row.active .title{color:var(--lav);}
 
 /* ---- note ---- */
 .back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--faint);margin:22px 0 34px;transition:color .075s ease-in-out;}
